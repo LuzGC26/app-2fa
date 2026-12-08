@@ -1,0 +1,14 @@
+# Dependencias que se descargan con npm (pesan mucho y se regeneran)
+node_modules/
+
+# Variables secretas (contraseñas, claves)
+.env
+
+# Base de datos local (contiene usuarios y secretos TOTP)
+*.sqlite
+*.db
+
+# Archivos de registro y del sistema
+*.log
+.DS_Store
+Thumbs.db

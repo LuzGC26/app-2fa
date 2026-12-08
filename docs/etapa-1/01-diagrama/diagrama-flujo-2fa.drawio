@@ -1,0 +1,257 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="Página-1" id="6MAQqVMxEGNkmEHxvUHR">
+    <mxGraphModel dx="1704" dy="936" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1200" pageHeight="1600" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="T1" parent="1" style="text;html=1;strokeColor=none;fillColor=#e1d5e7;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=1;fontStyle=1;fontSize=13;" value="Bloque 1: Primer factor" vertex="1">
+          <mxGeometry height="30" width="500" x="80" y="10" as="geometry" />
+        </mxCell>
+        <mxCell id="T2" parent="1" style="text;html=1;strokeColor=none;fillColor=#dae8fc;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=1;fontStyle=1;fontSize=13;" value="Bloque 2: Segundo factor" vertex="1">
+          <mxGeometry height="30" width="510" x="650" y="10" as="geometry" />
+        </mxCell>
+        <mxCell id="T3" parent="1" style="text;html=1;strokeColor=none;fillColor=#ffe6cc;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=1;fontStyle=1;fontSize=13;" value="Bloque 3: Acceso directo a la URL" vertex="1">
+          <mxGeometry height="30" width="220" x="1270" y="10" as="geometry" />
+        </mxCell>
+        <mxCell id="N1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=50;fillColor=#f5f5f5;strokeColor=#666666;" value="Inicio: el usuario abre la página de Login" vertex="1">
+          <mxGeometry height="70" width="220" x="80" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="N2" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="El usuario escribe su usuario y contraseña y presiona &quot;Iniciar sesión&quot;" vertex="1">
+          <mxGeometry height="70" width="220" x="80" y="170" as="geometry" />
+        </mxCell>
+        <mxCell id="N2B" parent="1" style="rhombus;whiteSpace=wrap;html=1;" value="¿La cuenta está bloqueada?" vertex="1">
+          <mxGeometry height="110" width="220" x="80" y="280" as="geometry" />
+        </mxCell>
+        <mxCell id="N2C" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="Se muestra &quot;Cuenta bloqueada temporalmente. Intenta más tarde&quot;" vertex="1">
+          <mxGeometry height="70" width="220" x="360" y="300" as="geometry" />
+        </mxCell>
+        <mxCell id="N3" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="El servidor busca al usuario en la base de datos y compara la contraseña con su hash" vertex="1">
+          <mxGeometry height="70" width="220" x="80" y="430" as="geometry" />
+        </mxCell>
+        <mxCell id="N4" parent="1" style="rhombus;whiteSpace=wrap;html=1;" value="¿Usuario y contraseña correctos?" vertex="1">
+          <mxGeometry height="110" width="220" x="80" y="540" as="geometry" />
+        </mxCell>
+        <mxCell id="N5" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="Se suma 1 al contador de intentos fallidos y se muestra &quot;Usuario o contraseña incorrectos&quot;" vertex="1">
+          <mxGeometry height="70" width="220" x="80" y="690" as="geometry" />
+        </mxCell>
+        <mxCell id="N6" parent="1" style="rhombus;whiteSpace=wrap;html=1;" value="¿Intentos fallidos ≥ 5?" vertex="1">
+          <mxGeometry height="110" width="220" x="80" y="800" as="geometry" />
+        </mxCell>
+        <mxCell id="N7" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="La cuenta se bloquea 15 minutos y se muestra &quot;Demasiados intentos. Intenta más tarde&quot;" vertex="1">
+          <mxGeometry height="70" width="220" x="80" y="950" as="geometry" />
+        </mxCell>
+        <mxCell id="N8" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=50;fillColor=#f8cecc;strokeColor=#b85450;" value="Fin: acceso denegado" vertex="1">
+          <mxGeometry height="70" width="220" x="80" y="1060" as="geometry" />
+        </mxCell>
+        <mxCell id="N9" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="Se crea una sesión con estado PENDIENTE_2FA (el usuario aún NO está autenticado)" vertex="1">
+          <mxGeometry height="70" width="220" x="650" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="N10" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="Se redirige a la pantalla de Verificación 2FA" vertex="1">
+          <mxGeometry height="70" width="220" x="650" y="170" as="geometry" />
+        </mxCell>
+        <mxCell id="N11" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="El usuario abre Google Authenticator y escribe el código de 6 dígitos" vertex="1">
+          <mxGeometry height="70" width="220" x="650" y="280" as="geometry" />
+        </mxCell>
+        <mxCell id="N12" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="El servidor calcula el código esperado con el secreto del usuario y la hora actual" vertex="1">
+          <mxGeometry height="70" width="220" x="650" y="390" as="geometry" />
+        </mxCell>
+        <mxCell id="N13" parent="1" style="rhombus;whiteSpace=wrap;html=1;" value="¿El código es correcto y está vigente?" vertex="1">
+          <mxGeometry height="110" width="220" x="650" y="500" as="geometry" />
+        </mxCell>
+        <mxCell id="N14" parent="1" style="rhombus;whiteSpace=wrap;html=1;" value="¿El código ya fue usado antes?" vertex="1">
+          <mxGeometry height="110" width="220" x="650" y="650" as="geometry" />
+        </mxCell>
+        <mxCell id="N18" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="Se guarda el código como usado y la sesión cambia a estado AUTENTICADA" vertex="1">
+          <mxGeometry height="70" width="220" x="650" y="800" as="geometry" />
+        </mxCell>
+        <mxCell id="N19" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" value="Se muestra el Panel Principal" vertex="1">
+          <mxGeometry height="70" width="220" x="650" y="910" as="geometry" />
+        </mxCell>
+        <mxCell id="N20" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="El usuario presiona &quot;Cerrar sesión&quot; y el servidor destruye la sesión" vertex="1">
+          <mxGeometry height="70" width="220" x="650" y="1020" as="geometry" />
+        </mxCell>
+        <mxCell id="N21" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=50;fillColor=#f5f5f5;strokeColor=#666666;" value="Fin: sesión cerrada" vertex="1">
+          <mxGeometry height="70" width="220" x="650" y="1130" as="geometry" />
+        </mxCell>
+        <mxCell id="N22" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;dashed=1;" value="Nota: al registrarse, el servidor generó un secreto único para el usuario y este lo vinculó con Google Authenticator mediante un código QR" vertex="1">
+          <mxGeometry height="90" width="220" x="940" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="N15" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="Se rechaza el código, se suma 1 al contador de intentos del código y se muestra un mensaje de error" vertex="1">
+          <mxGeometry height="70" width="220" x="940" y="520" as="geometry" />
+        </mxCell>
+        <mxCell id="N16" parent="1" style="rhombus;whiteSpace=wrap;html=1;" value="¿Intentos de código ≥ 5?" vertex="1">
+          <mxGeometry height="110" width="220" x="940" y="650" as="geometry" />
+        </mxCell>
+        <mxCell id="N17" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="Se destruye la sesión pendiente y se bloquea al usuario 15 minutos" vertex="1">
+          <mxGeometry height="70" width="220" x="940" y="800" as="geometry" />
+        </mxCell>
+        <mxCell id="N23" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=50;fillColor=#f5f5f5;strokeColor=#666666;" value="Inicio: alguien escribe directamente la URL del Panel (/panel)" vertex="1">
+          <mxGeometry height="70" width="220" x="1270" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="N24" parent="1" style="rhombus;whiteSpace=wrap;html=1;" value="¿La sesión está AUTENTICADA?" vertex="1">
+          <mxGeometry height="110" width="220" x="1270" y="170" as="geometry" />
+        </mxCell>
+        <mxCell id="N25" parent="1" style="rhombus;whiteSpace=wrap;html=1;" value="¿La sesión está PENDIENTE_2FA?" vertex="1">
+          <mxGeometry height="110" width="220" x="1270" y="320" as="geometry" />
+        </mxCell>
+        <mxCell id="N26" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="Acceso denegado: se redirige a la pantalla de Verificación 2FA" vertex="1">
+          <mxGeometry height="70" width="220" x="1270" y="470" as="geometry" />
+        </mxCell>
+        <mxCell id="N27" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="Acceso denegado: se redirige al Login" vertex="1">
+          <mxGeometry height="70" width="220" x="1270" y="580" as="geometry" />
+        </mxCell>
+        <mxCell id="E1" edge="1" parent="1" source="N1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;" target="N2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="E2A" edge="1" parent="1" source="N2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;" target="N2B">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="E2B" edge="1" parent="1" source="N2B" style="edgeStyle=orthogonalEdgeStyle;rounded=1;" target="N3" value="No">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="E2C" edge="1" parent="1" source="N2B" style="edgeStyle=orthogonalEdgeStyle;rounded=1;" target="N2C" value="Sí">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="E2D" edge="1" parent="1" source="N2C" style="edgeStyle=orthogonalEdgeStyle;rounded=1;exitX=0.5;exitY=1;entryX=1;entryY=0.35;" target="N8">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="470" y="1085" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="E3" edge="1" parent="1" source="N3" style="edgeStyle=orthogonalEdgeStyle;rounded=1;" target="N4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="E4" edge="1" parent="1" source="N4" style="edgeStyle=orthogonalEdgeStyle;rounded=1;" target="N5" value="No">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="E5" edge="1" parent="1" source="N5" style="edgeStyle=orthogonalEdgeStyle;rounded=1;" target="N6">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="E6" edge="1" parent="1" source="N6" style="edgeStyle=orthogonalEdgeStyle;rounded=1;exitX=0;exitY=0.5;entryX=0;entryY=0.5;" target="N2" value="No">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="35" y="855" />
+              <mxPoint x="35" y="205" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="E7" edge="1" parent="1" source="N6" style="edgeStyle=orthogonalEdgeStyle;rounded=1;" target="N7" value="Sí">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="E8" edge="1" parent="1" source="N7" style="edgeStyle=orthogonalEdgeStyle;rounded=1;" target="N8">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="E9" edge="1" parent="1" source="N4" style="edgeStyle=orthogonalEdgeStyle;rounded=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="N9" value="Sí">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="610" y="595" />
+              <mxPoint x="610" y="95" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="E10" edge="1" parent="1" source="N9" style="edgeStyle=orthogonalEdgeStyle;rounded=1;" target="N10">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="E11" edge="1" parent="1" source="N10" style="edgeStyle=orthogonalEdgeStyle;rounded=1;" target="N11">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="E12" edge="1" parent="1" source="N11" style="edgeStyle=orthogonalEdgeStyle;rounded=1;" target="N12">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="E13" edge="1" parent="1" source="N12" style="edgeStyle=orthogonalEdgeStyle;rounded=1;" target="N13">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="E14" edge="1" parent="1" source="N13" style="edgeStyle=orthogonalEdgeStyle;rounded=1;" target="N15" value="No">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="E15" edge="1" parent="1" source="N13" style="edgeStyle=orthogonalEdgeStyle;rounded=1;" target="N14" value="Sí">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="E16" edge="1" parent="1" source="N14" style="edgeStyle=orthogonalEdgeStyle;rounded=1;exitX=1;exitY=0.5;entryX=0;entryY=0.75;" target="N15" value="Sí">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="E17" edge="1" parent="1" source="N15" style="edgeStyle=orthogonalEdgeStyle;rounded=1;" target="N16">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="E18" edge="1" parent="1" source="N16" style="edgeStyle=orthogonalEdgeStyle;rounded=1;exitX=1;exitY=0.5;entryX=1;entryY=0.5;" target="N11" value="No">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1200" y="705" />
+              <mxPoint x="1200" y="315" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="E19" edge="1" parent="1" source="N16" style="edgeStyle=orthogonalEdgeStyle;rounded=1;" target="N17" value="Sí">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="E20" edge="1" parent="1" source="N17" style="edgeStyle=orthogonalEdgeStyle;rounded=1;exitX=0.5;exitY=1;entryX=1;entryY=0.7;jumpStyle=arc;" target="N8">
+          <mxGeometry relative="1" x="0.001" as="geometry">
+            <Array as="points">
+              <mxPoint x="1050" y="1110" />
+              <mxPoint x="1010" y="1110" />
+              <mxPoint x="1010" y="1109" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="E21" edge="1" parent="1" source="N14" style="edgeStyle=orthogonalEdgeStyle;rounded=1;" target="N18" value="No">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="E22" edge="1" parent="1" source="N18" style="edgeStyle=orthogonalEdgeStyle;rounded=1;" target="N19">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="E23" edge="1" parent="1" source="N19" style="edgeStyle=orthogonalEdgeStyle;rounded=1;" target="N20">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="E24" edge="1" parent="1" source="N20" style="edgeStyle=orthogonalEdgeStyle;rounded=1;" target="N21">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="E25" edge="1" parent="1" source="N23" style="edgeStyle=orthogonalEdgeStyle;rounded=1;" target="N24">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="E26" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;exitX=1;exitY=0.5;entryX=1;entryY=0.5;" value="Sí">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1540" y="230" />
+              <mxPoint x="1540" y="950" />
+            </Array>
+            <mxPoint x="1490" y="230" as="sourcePoint" />
+            <mxPoint x="870.0000000000002" y="950.0000000000002" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="E27" edge="1" parent="1" source="N24" style="edgeStyle=orthogonalEdgeStyle;rounded=1;" target="N25" value="No">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="E28" edge="1" parent="1" source="N25" style="edgeStyle=orthogonalEdgeStyle;rounded=1;" target="N26" value="Sí">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="E29" edge="1" parent="1" source="N26" style="edgeStyle=orthogonalEdgeStyle;rounded=1;exitX=0;exitY=0.5;entryX=1;entryY=0.5;" target="N10">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1230" y="505" />
+              <mxPoint x="1230" y="205" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="E30" edge="1" parent="1" source="N25" style="edgeStyle=orthogonalEdgeStyle;rounded=1;exitX=1;exitY=0.5;entryX=1;entryY=0.5;" target="N27" value="No">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1515" y="375" />
+              <mxPoint x="1515" y="615" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="E31" edge="1" parent="1" source="N27" style="edgeStyle=orthogonalEdgeStyle;rounded=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="N1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1380" y="1240" />
+              <mxPoint x="15" y="1240" />
+              <mxPoint x="15" y="45" />
+              <mxPoint x="190" y="45" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
