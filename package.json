@@ -1,0 +1,33 @@
+{
+  "name": "app-2fa",
+  "version": "1.0.0",
+  "description": "Aplicacion web con autenticacion de dos factores (TOTP)",
+  "main": "src/server.js",
+  "directories": {
+    "doc": "docs"
+  },
+  "scripts": {
+    "test": "node tests/ejecutar-todo.js",
+    "start": "node --env-file=.env src/server.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/LuzGC26/app-2fa.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/LuzGC26/app-2fa/issues"
+  },
+  "homepage": "https://github.com/LuzGC26/app-2fa#readme",
+  "dependencies": {
+    "bcrypt": "^6.0.0",
+    "better-sqlite3": "^13.2.0",
+    "express": "^5.3.0",
+    "express-rate-limit": "^8.7.5",
+    "express-session": "^1.19.0",
+    "helmet": "^8.3.0"
+  }
+}

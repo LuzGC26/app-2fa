@@ -1,0 +1,124 @@
+INFORME DE PRUEBAS - ETAPA 2 (PRIMER FACTOR)
+Fecha: 9/12/2026, 3:55:41 p.m.
+Node.js: v24.12.0
+Archivos de prueba: 6
+
+======================================================================
+Ejecutando 00-verificar-bd.js ...
+Tablas: sesiones, usuarios
+
+Columnas de la tabla usuarios:
+ - id (INTEGER)
+ - usuario (TEXT)
+ - password_hash (TEXT)
+ - intentos_fallidos (INTEGER)
+ - bloqueado_hasta (INTEGER)
+ - intentos_codigo (INTEGER)
+ - totp_secret (TEXT)
+ - totp_activo (INTEGER)
+ - totp_ultimo_paso (INTEGER)
+ - creado_en (INTEGER)
+
+Modo del diario: wal
+Usuarios registrados: 1
+-> PASO (0.2 s)
+
+======================================================================
+Ejecutando 01-verificar-almacen-sesiones.js ...
+OK 1: guarda y recupera una sesion
+OK 2: actualiza una sesion existente
+OK 3: touch renueva la expiracion
+OK 4: una sesion vencida no se devuelve
+OK 5: destroy borra la sesion
+OK 6: limpiar elimina las sesiones vencidas
+
+Todas las pruebas del almacen pasaron.
+-> PASO (0.2 s)
+
+======================================================================
+Ejecutando 02-verificar-guardias.js ...
+OK 1: requerirAutenticada deja pasar una sesion AUTENTICADA
+OK 2: requerirAutenticada: PENDIENTE_2FA pidiendo /panel -> redirige a /verificar
+OK 3: requerirAutenticada: PENDIENTE_2FA en la API -> 403 en JSON
+OK 4: requerirAutenticada: sin sesion pidiendo /panel -> redirige a /login
+OK 5: requerirAutenticada: sin sesion en la API -> 401 en JSON
+OK 6: requerirAutenticada: un estado inventado se trata como sin sesion
+OK 7: los guardias envian Cache-Control: no-store
+OK 8: requerirPendiente deja pasar una sesion PENDIENTE_2FA
+OK 9: requerirPendiente: AUTENTICADA pidiendo /verificar -> redirige a /panel
+OK 10: requerirPendiente: sin sesion pidiendo /verificar -> redirige a /login
+OK 11: requerirInvitado deja pasar a quien no tiene sesion
+OK 12: requerirInvitado: AUTENTICADA pidiendo /login -> redirige a /panel
+OK 13: requerirInvitado: PENDIENTE_2FA pidiendo /login -> redirige a /verificar
+OK 14: iniciarSesionPendiente crea una sesion NUEVA en estado PENDIENTE_2FA
+OK 15: autenticarSesion pasa de PENDIENTE_2FA a AUTENTICADA y regenera el identificador
+OK 16: autenticarSesion NO funciona si la sesion no esta PENDIENTE_2FA
+OK 17: cerrarSesion destruye la sesion y pide borrar la cookie "sid"
+
+Todas las pruebas pasaron (17).
+-> PASO (0.1 s)
+
+======================================================================
+Ejecutando 03-verificar-usuarios.js ...
+OK 1: validarUsuario acepta nombres validos y rechaza los invalidos
+OK 2: validarPassword aplica las reglas de contrasena
+OK 3: crearUsuario guarda un hash bcrypt, nunca la contrasena
+OK 4: dos usuarios con la misma contrasena tienen hashes distintos
+OK 5: no permite un usuario repetido (ignora mayusculas)
+OK 6: contrasena correcta -> OK (tambien si cambian las mayusculas del usuario)
+OK 7: contrasena incorrecta y usuario inexistente dan el mismo resultado
+OK 8: 5 intentos fallidos bloquean la cuenta, incluso con la contrasena correcta
+OK 9: el bloqueo termina a los 15 minutos
+OK 10: un inicio de sesion correcto reinicia el contador de fallos
+OK 11: intentos en paralelo no superan el limite de 5
+OK 12: el hash nunca se devuelve en los resultados
+
+Todas las pruebas pasaron (12).
+-> PASO (11.2 s)
+
+======================================================================
+Ejecutando 04-verificar-rutas.js ...
+OK 1: cabeceras de seguridad y /api/salud
+OK 2: registro valido crea el usuario y NO abre sesion
+OK 3: registro con usuario repetido (ignora mayusculas) -> 409
+OK 4: registro con datos invalidos -> 400 y no crea nada
+OK 5: JSON roto -> 400 y peticion sin JSON -> 415
+OK 6: login incorrecto: mismo mensaje con usuario inexistente y sin crear sesion
+OK 7: login correcto: sesion PENDIENTE_2FA guardada en la base, cookie HttpOnly
+OK 8: cada login crea un identificador de sesion distinto
+OK 9: con sesion PENDIENTE_2FA NO se puede entrar al panel
+OK 10: sin sesion NO se puede entrar a rutas privadas
+OK 11: cookies inventadas, sin firma o con firma falsa no sirven
+OK 12: cambiar la URL a archivos .html o a archivos del proyecto -> 404
+OK 13: una sesion AUTENTICADA (simulada) llega a los datos del panel
+OK 14: logout destruye la sesion y la cookie vieja deja de servir
+OK 15: bloqueo: 5 fallos bloquean la cuenta incluso con la contrasena correcta
+OK 16: errores: rutas inexistentes y cuerpos raros no revelan detalles
+
+Todas las pruebas pasaron (16).
+-> PASO (8.0 s)
+
+======================================================================
+Ejecutando 05-verificar-pantallas.js ...
+OK 1: pantallas publicas: /login y /registro se muestran y no se guardan en cache
+OK 2: archivos estaticos: se publican css y js, y no se puede salir de esas carpetas
+OK 3: sesion PENDIENTE_2FA: /verificar se muestra, /panel no y su contenido no se filtra
+OK 4: sesion AUTENTICADA (simulada): /panel se muestra con los datos del usuario
+OK 5: despues de cerrar sesion, la cookie vieja ya no abre el panel
+OK 6: ninguna pagina tiene JavaScript ni manejadores de eventos escritos en el HTML
+OK 7: app.js del navegador no usa almacenamiento del navegador ni innerHTML
+OK 8: las cabeceras (CSP) hacen que el navegador bloquee scripts en linea
+
+Todas las pruebas pasaron (8).
+-> PASO (3.0 s)
+
+======================================================================
+RESUMEN
+PASO   00-verificar-bd.js  (0.2 s)
+PASO   01-verificar-almacen-sesiones.js  (0.2 s)
+PASO   02-verificar-guardias.js  (0.1 s)
+PASO   03-verificar-usuarios.js  (11.2 s)
+PASO   04-verificar-rutas.js  (8.0 s)
+PASO   05-verificar-pantallas.js  (3.0 s)
+
+Todas las pruebas pasaron (6 archivos).

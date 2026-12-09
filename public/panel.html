@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Panel Principal - Acceso Seguro 2FA</title>
+    <link rel="stylesheet" href="/css/estilos.css" />
+    <script src="/js/app.js" defer></script>
+  </head>
+  <body>
+    <h1 class="titulo-sitio">Acceso Seguro 2FA</h1>
+
+    <main class="tarjeta">
+      <h2>Panel Principal</h2>
+      <p class="subtitulo">Bienvenido, <span id="nombre-usuario">…</span></p>
+
+      <label>Estado de la sesión</label>
+      <div class="indicador"><strong id="estado-sesion">…</strong></div>
+
+      <label>Verificación en dos pasos</label>
+      <div class="indicador">Activada con Google Authenticator</div>
+
+      <button id="boton-cerrar-sesion" class="boton" type="button">Cerrar sesión</button>
+    </main>
+  </body>
+</html>

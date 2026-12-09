@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Verificación en dos pasos - Acceso Seguro 2FA</title>
+    <link rel="stylesheet" href="/css/estilos.css" />
+    <script src="/js/app.js" defer></script>
+  </head>
+  <body>
+    <h1 class="titulo-sitio">Acceso Seguro 2FA</h1>
+
+    <main class="tarjeta">
+      <h2>Verificación en dos pasos</h2>
+      <p class="subtitulo">Paso 2 de 2: escribe el código de tu aplicación</p>
+
+      <form id="formulario-verificar" novalidate>
+        <label for="codigo">Código de 6 dígitos</label>
+        <input
+          id="codigo"
+          name="codigo"
+          type="text"
+          inputmode="numeric"
+          placeholder="Escribe el código de 6 dígitos"
+          autocomplete="one-time-code"
+          maxlength="6"
+          required
+        />
+        <p class="ayuda">El código cambia cada 30 segundos</p>
+
+        <p id="mensaje" class="mensaje info" role="alert" hidden></p>
+
+        <button id="boton-enviar" class="boton" type="submit">Verificar</button>
+      </form>
+
+      <!-- PROVISIONAL (solo Etapa 2): permite salir de la sesion pendiente mientras se prueba. -->
+      <button id="boton-cerrar-sesion" class="boton secundario" type="button">
+        Cerrar sesión (solo Etapa 2)
+      </button>
+    </main>
+  </body>
+</html>
