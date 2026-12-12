@@ -96,3 +96,20 @@ app-2fa/
 |---|---|
 | Requisitos y la prueba que demuestra cada uno | [pruebas-primer-factor.md](docs/etapa-2/pruebas-primer-factor.md) |
 | Resultado de la ejecución de las pruebas | [resultado-pruebas.txt](docs/etapa-2/resultado-pruebas.txt) |
+
+
+
+## Instalación
+
+Requisitos: **Node.js 22 o superior** (probado con la v24).
+
+```
+git clone [https://github.com/LuzGC26/app-2fa.git](https://github.com/LuzGC26/app-2fa.git)
+cd app-2fa
+npm install
+copy .env.example .env
+```
+
+Después edita `.env` y reemplaza `SESSION_SECRET` por un texto aleatorio de al menos 32 caracteres.
+
+**Nota sobre `npm install`:** el archivo `.npmrc` del proyecto activa `ignore-scripts=true`. Las librerías nativas (`bcrypt` y `better-sqlite3`) ya traen su binario precompilado, así que no se necesita Visual Studio ni compilar nada.
