@@ -92,6 +92,8 @@ app-2fa/
 
 ### Etapa 2: primer factor
 
+Para ejecutar la Etapa 2 usa la etiqueta `etapa-2-corregida` (incluye el archivo `.npmrc` que permite instalar con `npm install` en Windows sin compilar).
+
 | Entregable | Archivos |
 |---|---|
 | Requisitos y la prueba que demuestra cada uno | [pruebas-primer-factor.md](docs/etapa-2/pruebas-primer-factor.md) |
