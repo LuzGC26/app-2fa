@@ -3,6 +3,16 @@
 
 const app = require('./app');
 const db = require('./db/database');
+const { validarConfiguracion } = require('./services/totp.service');
+
+// Sin la clave que cifra los secretos TOTP no arrancamos: mejor un error claro que guardar
+// secretos sin proteccion.
+try {
+  validarConfiguracion();
+} catch (error) {
+  console.error(error.message);
+  process.exit(1);
+}
 
 const puerto = Number(process.env.PORT) || 3000;
 // 127.0.0.1 = solo esta computadora puede conectarse.

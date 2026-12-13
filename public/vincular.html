@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Vincular Authenticator - Acceso Seguro 2FA</title>
+    <link rel="stylesheet" href="/css/estilos.css" />
+    <script src="/js/app.js" defer></script>
+  </head>
+  <body>
+    <h1 class="titulo-sitio">Acceso Seguro 2FA</h1>
+
+    <main class="tarjeta">
+      <h2>Vincula Google Authenticator</h2>
+      <p class="subtitulo">Escanea este código QR con tu aplicación autenticadora</p>
+
+      <p id="cargando" class="ayuda centrado">Generando tu código QR…</p>
+
+      <div id="zona-qr" hidden>
+        <img
+          id="imagen-qr"
+          class="qr"
+          width="240"
+          height="240"
+          alt="Código QR para vincular tu aplicación autenticadora"
+        />
+        <p class="ayuda centrado">¿No puedes escanear? Escribe esta clave en la app:</p>
+        <p id="clave-manual" class="clave"></p>
+      </div>
+
+      <form id="formulario-vincular" novalidate hidden>
+        <label for="codigo">Código de 6 dígitos</label>
+        <input
+          id="codigo"
+          name="codigo"
+          type="text"
+          inputmode="numeric"
+          placeholder="Escribe el código de 6 dígitos"
+          autocomplete="one-time-code"
+          maxlength="7"
+          required
+        />
+        <p class="ayuda">Escribe el código que muestra la app para confirmar la vinculación</p>
+
+        <p id="mensaje" class="mensaje error" role="alert" hidden></p>
+
+        <button id="boton-enviar" class="boton" type="submit">Confirmar y activar</button>
+      </form>
+
+      <button id="boton-cerrar-sesion" class="boton-enlace" type="button">
+        Cancelar e iniciar con otra cuenta
+      </button>
+    </main>
+  </body>
+</html>

@@ -115,3 +115,22 @@ copy .env.example .env
 Después edita `.env` y reemplaza `SESSION_SECRET` por un texto aleatorio de al menos 32 caracteres.
 
 **Nota sobre `npm install`:** el archivo `.npmrc` del proyecto activa `ignore-scripts=true`. Las librerías nativas (`bcrypt` y `better-sqlite3`) ya traen su binario precompilado, así que no se necesita Visual Studio ni compilar nada.
+
+## Etapa 3: segundo factor (TOTP)
+
+Para ejecutar la Etapa 3 usa la etiqueta `etapa-3`.
+
+Además de `SESSION_SECRET`, el archivo `.env` necesita `TOTP_CLAVE_CIFRADO` (64 caracteres hexadecimales). Genera una con:
+
+```
+node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
+```
+
+Pega el resultado en `.env` y arranca con `npm start`. Si falta o es inválida, el servidor se niega a arrancar.
+
+Para probarlo: abre `http://localhost:3000/registro`, crea una cuenta, inicia sesión, escanea el QR con Google Authenticator o Microsoft Authenticator y escribe el código de 6 dígitos.
+
+| Entregable | Archivo |
+|---|---|
+| Notas de la etapa (flujo, controles y limitaciones) | [notas-etapa-3.md](docs/etapa-3/notas-etapa-3.md) |
+| Informe de pruebas (10 archivos) | [resultado-pruebas.txt](docs/etapa-3/resultado-pruebas.txt) |

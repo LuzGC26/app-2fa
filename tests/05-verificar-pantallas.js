@@ -161,7 +161,7 @@ prueba('despues de cerrar sesion, la cookie vieja ya no abre el panel', async ()
 
 prueba('ninguna pagina tiene JavaScript ni manejadores de eventos escritos en el HTML', () => {
   const paginas = fs.readdirSync(carpetaPublica).filter((nombre) => nombre.endsWith('.html')).sort();
-  assert.deepEqual(paginas, ['login.html', 'panel.html', 'registro.html', 'verificar.html']);
+  assert.deepEqual(paginas, ['login.html', 'panel.html', 'registro.html', 'verificar.html', 'vincular.html']);
 
   for (const pagina of paginas) {
     const html = fs.readFileSync(path.join(carpetaPublica, pagina), 'utf8');

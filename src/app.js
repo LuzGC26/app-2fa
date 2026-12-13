@@ -12,6 +12,7 @@ const db = require('./db/database');
 const AlmacenSesiones = require('./db/almacen-sesiones');
 const authRoutes = require('./routes/auth.routes');
 const paginasRoutes = require('./routes/paginas.routes');
+const dosFactoresRoutes = require('./routes/dosfactores.routes');
 
 const esProduccion = process.env.NODE_ENV === 'production';
 
@@ -96,6 +97,7 @@ app.get('/api/salud', (req, res) => {
   res.json({ ok: true });
 });
 app.use('/api', authRoutes); // /api/registro, /api/login, /api/logout
+app.use('/api/2fa', dosFactoresRoutes); // /api/2fa/estado, /configurar, /confirmar, /verificar
 app.use(paginasRoutes); // /, /login, /registro, /verificar, /panel, /api/panel/datos
 
 // 9. Ninguna ruta coincidio: 404.

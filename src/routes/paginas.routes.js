@@ -7,6 +7,7 @@ const path = require('node:path');
 const express = require('express');
 
 const { requerirAutenticada, requerirPendiente, requerirInvitado } = require('../middleware/auth');
+const { requerirSinActivar } = require('../middleware/dosfactores');
 
 const router = express.Router();
 const carpetaPublica = path.join(__dirname, '..', '..', 'public');
@@ -26,6 +27,7 @@ router.get('/', (req, res) => {
 router.get('/login', requerirInvitado, enviarPagina('login.html'));
 router.get('/registro', requerirInvitado, enviarPagina('registro.html'));
 router.get('/verificar', requerirPendiente, enviarPagina('verificar.html'));
+router.get('/vincular', requerirPendiente, requerirSinActivar, enviarPagina('vincular.html'));
 router.get('/panel', requerirAutenticada, enviarPagina('panel.html'));
 
 // Datos que muestra el panel. Solo con sesion AUTENTICADA.

@@ -182,3 +182,51 @@ a {
     padding: 24px 18px;
   }
 }
+
+/* ---------- Etapa 3: pantalla de vincular y pieza de cancelar ---------- */
+
+/* El atributo "hidden" siempre oculta, aunque otra regla le ponga display. */
+[hidden] {
+  display: none !important;
+}
+
+.qr {
+  display: block;
+  width: 240px;
+  max-width: 100%;
+  height: auto;
+  margin: 0 auto 12px;
+  border: 1px solid var(--borde-campo);
+  border-radius: 8px;
+}
+
+.clave {
+  margin: 6px 0 0;
+  padding: 10px 12px;
+  text-align: center;
+  font-family: ui-monospace, Consolas, 'Courier New', monospace;
+  font-size: 1.05rem;
+  letter-spacing: 0.08em;
+  word-break: break-all;
+  user-select: all;
+  background: #f3f3f3;
+  border: 1px solid var(--borde-campo);
+  border-radius: 8px;
+}
+
+.centrado {
+  text-align: center;
+}
+
+/* Boton con aspecto de enlace ("Cancelar e iniciar con otra cuenta"). */
+.boton-enlace {
+  display: block;
+  margin: 20px auto 0;
+  padding: 4px 8px;
+  font-size: 0.9rem;
+  color: var(--foco);
+  text-decoration: underline;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
